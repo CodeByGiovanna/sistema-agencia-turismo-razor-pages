@@ -1,4 +1,4 @@
-# DR4 AT - Sistema de Agência de Turismo
+Sistema de Agência de Turismo
 
 Aplicação ASP.NET Core 8 com Razor Pages, C# e Entity Framework Core (SQLite),
 desenvolvida no VS Code.
