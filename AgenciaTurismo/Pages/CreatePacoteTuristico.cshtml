@@ -1,0 +1,22 @@
+@page
+@model CreatePacoteTuristicoModel
+@{
+    ViewData["Title"] = "Cadastrar pacote";
+}
+
+<h1>Cadastrar pacote turístico</h1>
+<hr />
+<div class="row">
+    <div class="col-md-6">
+        <form method="post" novalidate>
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <partial name="PacotesTuristicos/_CamposPacote" for="PacoteTuristico" />
+            <div class="mb-3">
+                <label class="form-label" for="DestinosSelecionados">Destinos (segure Ctrl/Cmd para escolher vários)</label>
+                <select asp-for="DestinosSelecionados" asp-items="Model.Destinos" class="form-select" size="6"></select>
+                <span asp-validation-for="DestinosSelecionados" class="text-danger"></span>
+            </div>
+            <input type="submit" value="Cadastrar" class="btn btn-primary" />
+        </form>
+    </div>
+</div>

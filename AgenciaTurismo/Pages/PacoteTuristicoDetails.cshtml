@@ -1,0 +1,49 @@
+@page "{id:int}"
+@model PacoteTuristicoDetailsModel
+@{
+    var p = Model.Pacote;
+    ViewData["Title"] = p.Titulo;
+    var vagas = p.CapacidadeMaxima - p.Reservas.Count;
+}
+
+<h1>@p.Titulo</h1>
+<p class="text-muted">Pacote nº @p.Id</p>
+<hr />
+<dl class="row">
+    <dt class="col-sm-3">Destinos</dt>
+    <dd class="col-sm-9">
+        <ul class="mb-0">
+        @foreach (var d in p.Destinos)
+        {
+            <li>@d.Nome - @d.PaisDestino?.Nome</li>
+        }
+        </ul>
+    </dd>
+    <dt class="col-sm-3">Data de início</dt>
+    <dd class="col-sm-9">@Formato.Data(p.DataInicio)</dd>
+    <dt class="col-sm-3">Duração</dt>
+    <dd class="col-sm-9">@p.QuantidadeDias dias</dd>
+    <dt class="col-sm-3">Preço da diária</dt>
+    <dd class="col-sm-9">@Formato.Moeda(p.Preco)</dd>
+    <dt class="col-sm-3">Capacidade</dt>
+    <dd class="col-sm-9">@p.CapacidadeMaxima participantes (@(vagas > 0 ? $"{vagas} vagas disponíveis" : "esgotado"))</dd>
+</dl>
+
+<h5>Reservas</h5>
+@if (!p.Reservas.Any())
+{
+    <p>Nenhuma reserva para este pacote.</p>
+}
+else
+{
+    <table class="table table-sm">
+        <thead><tr><th>Nº</th><th>Titular</th><th>Cliente</th><th>Data da reserva</th></tr></thead>
+        <tbody>
+        @foreach (var r in p.Reservas.OrderBy(r => r.Id))
+        {
+            <tr><td>@r.Id</td><td>@r.NomeTitular</td><td>@r.Cliente?.Nome</td><td>@Formato.Data(r.DataReserva)</td></tr>
+        }
+        </tbody>
+    </table>
+}
+<a asp-page="/PacotesTuristicos/Index">Voltar para os pacotes</a>

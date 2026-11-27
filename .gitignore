@@ -1,0 +1,8 @@
+.DS_Store
+**/bin/
+**/obj/
+*.db
+*.db-shm
+*.db-wal
+AgenciaTurismo/Logs/*.log
+AgenciaTurismo/wwwroot/files/*.txt

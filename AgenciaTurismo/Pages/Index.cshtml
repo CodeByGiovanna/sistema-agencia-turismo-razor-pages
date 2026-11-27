@@ -1,0 +1,12 @@
+@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Início";
+}
+
+<div class="text-center">
+    <h1 class="display-5">Agência de Turismo</h1>
+    <p>Gerenciamento de pacotes turísticos, clientes e reservas.</p>
+    <a class="btn btn-primary" asp-page="/PacotesTuristicos/Index">Ver pacotes</a>
+    <a class="btn btn-outline-primary" asp-page="/CreateReserva">Fazer reserva</a>
+</div>

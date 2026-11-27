@@ -1,0 +1,32 @@
+@page
+@model CalcularReservaModel
+@{
+    ViewData["Title"] = "Valor da reserva";
+}
+
+<h1>Calcular valor total da reserva</h1>
+<p>O valor total é calculado multiplicando o tamanho do pacote (em dias) pelo preço da diária.</p>
+<div class="row">
+    <div class="col-md-4">
+        <form method="post">
+            <div class="mb-3">
+                <label asp-for="Dias" class="form-label"></label>
+                <input asp-for="Dias" class="form-control" />
+                <span asp-validation-for="Dias" class="text-danger"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="Diaria" class="form-label"></label>
+                <input asp-for="Diaria" class="form-control" />
+                <span asp-validation-for="Diaria" class="text-danger"></span>
+            </div>
+            <input type="submit" value="Calcular" class="btn btn-primary" />
+        </form>
+    </div>
+</div>
+
+@if (Model.ValorTotal.HasValue)
+{
+    <div class="alert alert-info mt-4 col-md-6">
+        @Model.Dias dias x @Formato.Moeda(Model.Diaria) = <strong>@Formato.Moeda(Model.ValorTotal.Value)</strong>
+    </div>
+}

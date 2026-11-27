@@ -1,0 +1,45 @@
+@page
+@model ViewNotesModel
+@{
+    ViewData["Title"] = "Notas";
+}
+
+<h1>Notas</h1>
+<div class="row">
+    <div class="col-md-5">
+        <h5>Nova anotação</h5>
+        <form method="post">
+            <div class="mb-3">
+                <label asp-for="Titulo" class="form-label"></label>
+                <input asp-for="Titulo" class="form-control" />
+                <span asp-validation-for="Titulo" class="text-danger"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="Conteudo" class="form-label"></label>
+                <textarea asp-for="Conteudo" class="form-control" rows="5"></textarea>
+                <span asp-validation-for="Conteudo" class="text-danger"></span>
+            </div>
+            <input type="submit" value="Salvar nota" class="btn btn-primary" />
+        </form>
+
+        <h5 class="mt-4">Arquivos em wwwroot/files</h5>
+        @if (!Model.Arquivos.Any())
+        {
+            <p>Nenhuma nota salva.</p>
+        }
+        <ul>
+        @foreach (var arq in Model.Arquivos)
+        {
+            <li><a asp-page="/ViewNotes" asp-route-arquivo="@arq">@arq</a></li>
+        }
+        </ul>
+    </div>
+    <div class="col-md-7">
+        @if (Model.ArquivoSelecionado != null)
+        {
+            <h5>@Model.ArquivoSelecionado</h5>
+            @* o Razor codifica o texto com @, então HTML/JS digitado na nota aparece como texto *@
+            <pre class="border rounded p-3 bg-light" style="white-space: pre-wrap;">@Model.ConteudoSelecionado</pre>
+        }
+    </div>
+</div>

@@ -1,0 +1,39 @@
+@page
+@model CreateReservaModel
+@{
+    ViewData["Title"] = "Nova reserva";
+}
+
+<h1>Nova reserva</h1>
+<hr />
+@if (Model.Mensagem != null)
+{
+    <div class="alert alert-success">@Model.Mensagem</div>
+}
+<div class="row">
+    <div class="col-md-6">
+        <form method="post" novalidate>
+            <div asp-validation-summary="All" class="text-danger"></div>
+            <div class="mb-3">
+                <label asp-for="Reserva.NomeTitular" class="form-label"></label>
+                <input asp-for="Reserva.NomeTitular" class="form-control" />
+                <span asp-validation-for="Reserva.NomeTitular" class="text-danger"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="Reserva.ClienteId" class="form-label"></label>
+                <select asp-for="Reserva.ClienteId" asp-items="Model.Clientes" class="form-select"></select>
+            </div>
+            <div class="mb-3">
+                <label asp-for="Reserva.PacoteTuristicoId" class="form-label"></label>
+                <select asp-for="Reserva.PacoteTuristicoId" asp-items="Model.Pacotes" class="form-select"></select>
+            </div>
+            <div class="mb-3">
+                <label asp-for="Reserva.DataReserva" class="form-label"></label>
+                <input asp-for="Reserva.DataReserva" class="form-control" />
+            </div>
+            <input type="submit" value="Reservar" class="btn btn-primary" />
+        </form>
+    </div>
+</div>
+
+@* sem _ValidationScriptsPartial de propósito: a validação é feita no servidor com ModelState.IsValid *@

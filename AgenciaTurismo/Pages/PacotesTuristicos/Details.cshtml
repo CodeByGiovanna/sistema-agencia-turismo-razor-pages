@@ -1,0 +1,26 @@
+@page
+@model AgenciaTurismo.Pages.PacotesTuristicos.DetailsModel
+
+@{
+    ViewData["Title"] = "Detalhes do pacote";
+    var p = Model.PacoteTuristico;
+}
+
+<h1>@p.Titulo</h1>
+<hr />
+<dl class="row">
+    <dt class="col-sm-3">Destinos</dt>
+    <dd class="col-sm-9">@string.Join(", ", p.Destinos.Select(d => $"{d.Nome} ({d.PaisDestino?.Nome})"))</dd>
+    <dt class="col-sm-3">@Html.DisplayNameFor(model => model.PacoteTuristico.DataInicio)</dt>
+    <dd class="col-sm-9">@Formato.Data(p.DataInicio)</dd>
+    <dt class="col-sm-3">@Html.DisplayNameFor(model => model.PacoteTuristico.QuantidadeDias)</dt>
+    <dd class="col-sm-9">@p.QuantidadeDias</dd>
+    <dt class="col-sm-3">@Html.DisplayNameFor(model => model.PacoteTuristico.Preco)</dt>
+    <dd class="col-sm-9">@Formato.Moeda(p.Preco)</dd>
+    <dt class="col-sm-3">@Html.DisplayNameFor(model => model.PacoteTuristico.CapacidadeMaxima)</dt>
+    <dd class="col-sm-9">@p.CapacidadeMaxima (@p.Reservas.Count reserva(s))</dd>
+</dl>
+<div>
+    <a asp-page="./Edit" asp-route-id="@p.Id">Editar</a> |
+    <a asp-page="./Index">Voltar para a lista</a>
+</div>

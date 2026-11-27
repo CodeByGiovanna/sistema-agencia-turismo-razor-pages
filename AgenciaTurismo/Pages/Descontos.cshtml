@@ -1,0 +1,28 @@
+@page
+@model DescontosModel
+@{
+    ViewData["Title"] = "Desconto na diária";
+}
+
+<h1>Desconto de 10% na diária</h1>
+<p>Informe o preço da diária de um pacote para ver o valor com desconto.</p>
+<div class="row">
+    <div class="col-md-4">
+        <form method="post">
+            <div class="mb-3">
+                <label asp-for="Preco" class="form-label"></label>
+                <input asp-for="Preco" class="form-control" step="0.01" />
+                <span asp-validation-for="Preco" class="text-danger"></span>
+            </div>
+            <input type="submit" value="Calcular" class="btn btn-primary" />
+        </form>
+    </div>
+</div>
+
+@if (Model.PrecoComDesconto.HasValue)
+{
+    <div class="alert alert-info mt-4 col-md-6">
+        Preço original: <strong>@Formato.Moeda(Model.Preco!.Value)</strong><br />
+        Preço com 10% de desconto: <strong>@Formato.Moeda(Model.PrecoComDesconto.Value)</strong>
+    </div>
+}

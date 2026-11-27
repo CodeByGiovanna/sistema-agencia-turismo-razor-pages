@@ -1,0 +1,29 @@
+@model AgenciaTurismo.Models.PacoteTuristico
+<div class="mb-3">
+    <label asp-for="Titulo" class="form-label"></label>
+    <input asp-for="Titulo" class="form-control" />
+    <span asp-validation-for="Titulo" class="text-danger"></span>
+</div>
+<div class="row">
+    <div class="col mb-3">
+        <label asp-for="DataInicio" class="form-label"></label>
+        <input asp-for="DataInicio" class="form-control" />
+    </div>
+    <div class="col mb-3">
+        <label asp-for="QuantidadeDias" class="form-label"></label>
+        <input asp-for="QuantidadeDias" class="form-control" />
+        <span asp-validation-for="QuantidadeDias" class="text-danger"></span>
+    </div>
+</div>
+<div class="row">
+    <div class="col mb-3">
+        <label asp-for="CapacidadeMaxima" class="form-label"></label>
+        <input asp-for="CapacidadeMaxima" class="form-control" />
+        <span asp-validation-for="CapacidadeMaxima" class="text-danger"></span>
+    </div>
+    <div class="col mb-3">
+        <label asp-for="Preco" class="form-label"></label>
+        <input asp-for="Preco" class="form-control" step="0.01" />
+        <span asp-validation-for="Preco" class="text-danger"></span>
+    </div>
+</div>

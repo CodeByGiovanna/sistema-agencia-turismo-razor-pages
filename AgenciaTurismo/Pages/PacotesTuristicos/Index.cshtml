@@ -1,0 +1,70 @@
+@page
+@model AgenciaTurismo.Pages.PacotesTuristicos.IndexModel
+
+@{
+    ViewData["Title"] = "Pacotes turísticos";
+}
+
+<h1>Pacotes turísticos</h1>
+
+<p>
+    <a asp-page="Create" class="btn btn-primary btn-sm">Novo pacote</a>
+</p>
+<table class="table table-striped align-middle">
+    <thead>
+        <tr>
+            <th>@Html.DisplayNameFor(model => model.PacoteTuristico[0].Titulo)</th>
+            <th>Destinos</th>
+            <th>@Html.DisplayNameFor(model => model.PacoteTuristico[0].DataInicio)</th>
+            <th>@Html.DisplayNameFor(model => model.PacoteTuristico[0].QuantidadeDias)</th>
+            <th>@Html.DisplayNameFor(model => model.PacoteTuristico[0].Preco)</th>
+            <th>Vagas</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model.PacoteTuristico) {
+        var vagas = item.CapacidadeMaxima - item.Reservas.Count;
+        <tr>
+            <td>@item.Titulo</td>
+            <td>@string.Join(", ", item.Destinos.Select(d => $"{d.Nome} ({d.PaisDestino?.Nome})"))</td>
+            <td>@Formato.Data(item.DataInicio)</td>
+            <td>@item.QuantidadeDias</td>
+            <td>@Formato.Moeda(item.Preco)</td>
+            <td>
+                @if (item.DataInicio.Date <= DateTime.Today)
+                {
+                    <span class="badge bg-secondary">Encerrado</span>
+                }
+                else if (vagas <= 0)
+                {
+                    <span class="badge bg-danger">Esgotado</span>
+                }
+                else
+                {
+                    <span class="badge bg-success">@vagas de @item.CapacidadeMaxima</span>
+                }
+            </td>
+            <td class="text-nowrap">
+                <a asp-page="./Edit" asp-route-id="@item.Id">Editar</a> |
+                <a asp-page="./Details" asp-route-id="@item.Id">Detalhes</a> |
+                <a asp-page="./Delete" asp-route-id="@item.Id">Excluir</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>
+
+@if (Model.PacotesExcluidos.Any())
+{
+    <h5 class="mt-4">Pacotes excluídos (exclusão lógica)</h5>
+    <table class="table table-sm text-muted">
+        <thead><tr><th>Título</th><th>Excluído em</th></tr></thead>
+        <tbody>
+        @foreach (var p in Model.PacotesExcluidos)
+        {
+            <tr><td>@p.Titulo</td><td>@p.DeletedAt?.ToString("dd/MM/yyyy HH:mm")</td></tr>
+        }
+        </tbody>
+    </table>
+}

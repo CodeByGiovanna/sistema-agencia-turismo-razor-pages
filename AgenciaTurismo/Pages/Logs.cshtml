@@ -1,0 +1,19 @@
+@page
+@model LogsModel
+@{
+    ViewData["Title"] = "Logs";
+}
+
+<h1>Registro de operações</h1>
+<p>Cada operação é registrada pelo delegate multicast <code>Action&lt;string&gt;</code> no console, no arquivo <code>Logs/operacoes.log</code> e na memória.</p>
+
+<h5>LogToMemory (lista em memória)</h5>
+<ul class="small">
+@foreach (var linha in Model.LogsMemoria)
+{
+    <li>@linha</li>
+}
+</ul>
+
+<h5>LogToFile (Logs/operacoes.log)</h5>
+<pre class="border rounded p-3 bg-light small" style="white-space: pre-wrap;">@Model.ConteudoArquivo</pre>

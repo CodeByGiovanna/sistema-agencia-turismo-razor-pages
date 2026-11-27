@@ -1,0 +1,31 @@
+@page
+@model AgenciaTurismo.Pages.PacotesTuristicos.DeleteModel
+
+@{
+    ViewData["Title"] = "Excluir pacote";
+    var p = Model.PacoteTuristico;
+}
+
+<h1>Excluir pacote</h1>
+
+<h5>Tem certeza que deseja excluir este pacote?</h5>
+<p class="text-muted">O pacote deixará de aparecer na lista, mas o registro e as reservas continuam salvos no banco.</p>
+<hr />
+<dl class="row">
+    <dt class="col-sm-3">Título</dt>
+    <dd class="col-sm-9">@p.Titulo</dd>
+    <dt class="col-sm-3">Destinos</dt>
+    <dd class="col-sm-9">@string.Join(", ", p.Destinos.Select(d => d.Nome))</dd>
+    <dt class="col-sm-3">Data de início</dt>
+    <dd class="col-sm-9">@Formato.Data(p.DataInicio)</dd>
+    <dt class="col-sm-3">Preço da diária</dt>
+    <dd class="col-sm-9">@Formato.Moeda(p.Preco)</dd>
+    <dt class="col-sm-3">Reservas</dt>
+    <dd class="col-sm-9">@p.Reservas.Count</dd>
+</dl>
+
+<form method="post">
+    <input type="hidden" asp-for="PacoteTuristico.Id" />
+    <input type="submit" value="Excluir" class="btn btn-danger" /> |
+    <a asp-page="./Index">Voltar para a lista</a>
+</form>
